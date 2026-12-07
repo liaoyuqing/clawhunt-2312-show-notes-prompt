@@ -1,0 +1,24 @@
+{
+  "prompt_version": "ip.show_notes.v1",
+  "status": "active",
+  "category": "ml",
+  "module": "个人 IP 内容助手",
+  "created_for": "S5-IP-015 节目介绍生成提示词",
+  "schema": "show_notes/schemas/show_notes.schema.json",
+  "model_authored_fields": [
+    "title_candidates",
+    "intro",
+    "guest_bio",
+    "highlights"
+  ],
+  "injected_fields": [
+    "timeline"
+  ],
+  "retry_policy": "post-check failure retries exactly once, then reject",
+  "changelog": [
+    {
+      "version": "ip.show_notes.v1",
+      "note": "initial version"
+    }
+  ]
+}

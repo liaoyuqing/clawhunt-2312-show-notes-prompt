@@ -1,0 +1,19 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0
+rootdir: <repo root>
+configfile: pytest.ini
+testpaths: tests
+plugins: hypothesis-6.170.27, asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, timeout-2.3.1, xdist-3.6.1, Faker-40.69.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 61 items
+
+tests\test_banned_words_retry.py .............                           [ 21%]
+tests\test_brands_numbers_money.py ........                              [ 34%]
+tests\test_desensitize.py ...                                            [ 39%]
+tests\test_guest_bio_traceability.py ........                            [ 52%]
+tests\test_prompt_and_cli.py .....                                       [ 60%]
+tests\test_queue.py ....                                                 [ 67%]
+tests\test_schema_and_limits.py ................                         [ 93%]
+tests\test_timeline.py ....                                              [100%]
+
+============================= 61 passed in 0.67s ==============================

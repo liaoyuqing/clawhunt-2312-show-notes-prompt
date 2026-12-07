@@ -1,0 +1,7 @@
+﻿episode | postcheck | title_max | intro_chars | bio_chars | highlight_max | timeline
+ep01 | PASS | 19 | 146 | 35 | 11 | 6
+ep02 | PASS | 20 | 150 | 31 | 11 | 6
+ep03 | PASS | 20 | 135 | 32 | 12 | 6
+ep04 | PASS | 20 | 142 | 31 | 11 | 6
+ep05 | PASS | 18 | 130 | 32 | 10 | 6
+summary: 5/5 passed

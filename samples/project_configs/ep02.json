@@ -1,0 +1,36 @@
+{
+  "project_id": "FX-PRJ-02",
+  "show_name": "长桌对面",
+  "show_type": "founder_dialogue",
+  "show_type_label": "创始人对话",
+  "guest": {
+    "display_name": "周慕青",
+    "facts": [
+      {
+        "fact_id": "g1",
+        "label": "公开职务",
+        "text": "澄野数据创始人"
+      },
+      {
+        "fact_id": "g2",
+        "label": "公开经历",
+        "text": "数据治理项目从业九年"
+      },
+      {
+        "fact_id": "g3",
+        "label": "公开关注",
+        "text": "关注零售企业会员数据运营"
+      }
+    ]
+  },
+  "allowed_brands": [
+    "长桌对面",
+    "澄野数据"
+  ],
+  "redact_terms": [
+    {
+      "term": "上海澄野数据有限公司",
+      "mask": "[企业全称]"
+    }
+  ]
+}

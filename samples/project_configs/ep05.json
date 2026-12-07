@@ -1,0 +1,36 @@
+{
+  "project_id": "FX-PRJ-05",
+  "show_name": "年度长谈",
+  "show_type": "annual_review",
+  "show_type_label": "年度复盘",
+  "guest": {
+    "display_name": "顾行远",
+    "facts": [
+      {
+        "fact_id": "g1",
+        "label": "公开职务",
+        "text": "远帆物流运营合伙人"
+      },
+      {
+        "fact_id": "g2",
+        "label": "公开经历",
+        "text": "区域配送网络从业十五年"
+      },
+      {
+        "fact_id": "g3",
+        "label": "公开关注",
+        "text": "关注城配车队调度效率"
+      }
+    ]
+  },
+  "allowed_brands": [
+    "年度长谈",
+    "远帆物流"
+  ],
+  "redact_terms": [
+    {
+      "term": "成都远帆物流有限公司",
+      "mask": "[企业全称]"
+    }
+  ]
+}

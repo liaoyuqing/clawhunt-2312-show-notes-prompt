@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "show_notes.ip.show_notes.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "prompt_version",
+    "episode_id",
+    "title_candidates",
+    "intro",
+    "guest_bio",
+    "highlights",
+    "timeline",
+    "delivery",
+    "meta"
+  ],
+  "properties": {
+    "prompt_version": {
+      "const": "ip.show_notes.v1"
+    },
+    "episode_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "title_candidates": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 28
+      }
+    },
+    "intro": {
+      "type": "string",
+      "minLength": 120,
+      "maxLength": 300
+    },
+    "guest_bio": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "highlights": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "start",
+          "end",
+          "title"
+        ],
+        "properties": {
+          "start": {
+            "type": "string",
+            "pattern": "^[0-9]{2}:[0-5][0-9]$"
+          },
+          "end": {
+            "type": "string",
+            "pattern": "^[0-9]{2}:[0-5][0-9]$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_level",
+        "staff_confirmed",
+        "guest_confirmed",
+        "publish_blocked"
+      ],
+      "properties": {
+        "review_level": {
+          "const": "L1"
+        },
+        "staff_confirmed": {
+          "const": false
+        },
+        "guest_confirmed": {
+          "const": false
+        },
+        "publish_blocked": {
+          "const": true
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generated_at",
+        "attempts",
+        "provider",
+        "sanitized",
+        "source"
+      ],
+      "properties": {
+        "generated_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sanitized": {
+          "const": true
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "transcript_chars",
+            "chapter_count"
+          ],
+          "properties": {
+            "transcript_chars": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "chapter_count": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

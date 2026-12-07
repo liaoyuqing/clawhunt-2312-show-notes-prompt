@@ -1,0 +1,65 @@
+{
+  "prompt_version": "ip.show_notes.v1",
+  "episode_id": "FX-PRJ-03",
+  "title_candidates": [
+    "工位之间｜陈砚舟：储能系统的三道安全边界",
+    "对话陈砚舟：储能系统的三道安全边界",
+    "技术圆桌｜储能系统的三道安全边界"
+  ],
+  "intro": "这里是工位之间，一档只聊工程细节的技术圆桌。今天请到北屿能源的陈砚舟，主题是工商业储能的安全设计。节目会从三道安全边界讲起，再谈电芯到机柜的集成取舍，最后落到运维阶段容易被忽略的细节。需要说明的是，本期只讨论公开的方法与流程，不涉及任何具体项目的参数，也不构成选型建议。",
+  "guest_bio": "北屿能源技术负责人，储能系统集成从业十年，关注工商业储能安全设计",
+  "highlights": [
+    "储能系统的三道安全边界",
+    "从电芯到机柜的集成取舍",
+    "运维阶段最容易忽略的细节",
+    "给集成团队的建议"
+  ],
+  "timeline": [
+    {
+      "start": "00:00",
+      "end": "01:50",
+      "title": "开场与技术背景"
+    },
+    {
+      "start": "01:50",
+      "end": "10:20",
+      "title": "储能系统的三道安全边界"
+    },
+    {
+      "start": "10:20",
+      "end": "21:05",
+      "title": "从电芯到机柜的集成取舍"
+    },
+    {
+      "start": "21:05",
+      "end": "31:40",
+      "title": "运维阶段最容易忽略的细节"
+    },
+    {
+      "start": "31:40",
+      "end": "39:10",
+      "title": "给集成团队的建议"
+    },
+    {
+      "start": "39:10",
+      "end": "41:00",
+      "title": "尾声与下期预告"
+    }
+  ],
+  "delivery": {
+    "review_level": "L1",
+    "staff_confirmed": false,
+    "guest_confirmed": false,
+    "publish_blocked": true
+  },
+  "meta": {
+    "generated_at": "2026-12-07T00:00:00Z",
+    "attempts": 1,
+    "provider": "local-rules-v1",
+    "sanitized": true,
+    "source": {
+      "transcript_chars": 550,
+      "chapter_count": 6
+    }
+  }
+}

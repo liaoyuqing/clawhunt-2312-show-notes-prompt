@@ -1,0 +1,7 @@
+# Fictional brand names used only for the negative-control test. Any of these that is
+# not listed in the project config "allowed_brands" is rejected as unauthorized.
+宏图云
+蓝湾资本
+星野传媒
+恒石基金
+拓元科技

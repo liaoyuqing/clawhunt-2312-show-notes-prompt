@@ -1,0 +1,50 @@
+# Format: category|term|allowed-collocations (comma separated, optional)
+# Categories: absolute, exaggeration, endorsement
+# The post-check strips allowed collocations before matching the term, so ordinary
+# phrasing such as "第一期" is not rejected while "行业第一" is.
+absolute|保证|
+absolute|最好|
+absolute|第一|第一期,第一阶段,第一步,第一部分,第一时间
+absolute|最强|
+absolute|最佳|
+absolute|最高|
+absolute|最大|
+absolute|最优|
+absolute|最先进|
+absolute|绝对|
+absolute|唯一|
+absolute|独家|
+absolute|100%|
+absolute|百分之百|
+absolute|万能|
+absolute|零缺陷|
+absolute|无懈可击|
+absolute|国家级|
+absolute|世界级|
+absolute|完美|
+absolute|颠覆性|
+absolute|革命性|
+absolute|史上最|
+exaggeration|顶级|
+exaggeration|顶尖|
+exaggeration|行业领先|
+exaggeration|全球领先|
+exaggeration|遥遥领先|
+exaggeration|史诗级|
+exaggeration|天花板|
+exaggeration|碾压|
+exaggeration|王者|
+endorsement|强烈推荐|
+endorsement|推荐购买|
+endorsement|值得购买|
+endorsement|值得入手|
+endorsement|闭眼入|
+endorsement|必买|
+endorsement|良心推荐|
+endorsement|口碑之选|
+endorsement|品质之选|
+endorsement|值得信赖|
+endorsement|实力背书|
+endorsement|放心买|
+endorsement|品质保证|
+endorsement|用户都说好|

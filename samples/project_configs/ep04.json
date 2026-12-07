@@ -1,0 +1,36 @@
+{
+  "project_id": "FX-PRJ-04",
+  "show_name": "会客厅现场",
+  "show_type": "member_open_day",
+  "show_type_label": "会员开放日",
+  "guest": {
+    "display_name": "苏晗",
+    "facts": [
+      {
+        "fact_id": "g1",
+        "label": "公开职务",
+        "text": "鹿鸣设计联合创始人"
+      },
+      {
+        "fact_id": "g2",
+        "label": "公开经历",
+        "text": "品牌空间设计从业八年"
+      },
+      {
+        "fact_id": "g3",
+        "label": "公开关注",
+        "text": "关注小型商业空间动线"
+      }
+    ]
+  },
+  "allowed_brands": [
+    "会客厅现场",
+    "鹿鸣设计"
+  ],
+  "redact_terms": [
+    {
+      "term": "广州鹿鸣设计有限公司",
+      "mask": "[企业全称]"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "prompt_version": "ip.show_notes.v1",
+  "episode_id": "FX-PRJ-04",
+  "title_candidates": [
+    "会客厅现场｜苏晗：小空间的动线从哪里开始",
+    "对话苏晗：小空间的动线从哪里开始",
+    "会员开放日｜小空间的动线从哪里开始"
+  ],
+  "intro": "欢迎来到会客厅现场，这是本月会员开放日的录音整理。今天请到鹿鸣设计的苏晗，和大家聊聊小型商业空间的动线。现场大概坐了三十位会员，问题很集中，我们挑了三个方向展开：动线从哪里开始，灯光和材质怎么取舍，时间有限时先做什么。录音里涉及具体门店和品牌的部分已经做过处理，只保留可以复用的方法。",
+  "guest_bio": "鹿鸣设计联合创始人，品牌空间设计从业八年，关注小型商业空间动线",
+  "highlights": [
+    "小空间的动线从哪里开始",
+    "灯光与材质的取舍",
+    "预算有限时的优先级",
+    "现场提问与回应"
+  ],
+  "timeline": [
+    {
+      "start": "00:00",
+      "end": "02:30",
+      "title": "开场与现场介绍"
+    },
+    {
+      "start": "02:30",
+      "end": "12:00",
+      "title": "小空间的动线从哪里开始"
+    },
+    {
+      "start": "12:00",
+      "end": "21:20",
+      "title": "灯光与材质的取舍"
+    },
+    {
+      "start": "21:20",
+      "end": "30:10",
+      "title": "预算有限时的优先级"
+    },
+    {
+      "start": "30:10",
+      "end": "36:40",
+      "title": "现场提问与回应"
+    },
+    {
+      "start": "36:40",
+      "end": "38:30",
+      "title": "尾声与下期预告"
+    }
+  ],
+  "delivery": {
+    "review_level": "L1",
+    "staff_confirmed": false,
+    "guest_confirmed": false,
+    "publish_blocked": true
+  },
+  "meta": {
+    "generated_at": "2026-12-07T00:00:00Z",
+    "attempts": 1,
+    "provider": "local-rules-v1",
+    "sanitized": true,
+    "source": {
+      "transcript_chars": 557,
+      "chapter_count": 6
+    }
+  }
+}

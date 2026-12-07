@@ -1,0 +1,36 @@
+{
+  "project_id": "FX-PRJ-03",
+  "show_name": "工位之间",
+  "show_type": "tech_roundtable",
+  "show_type_label": "技术圆桌",
+  "guest": {
+    "display_name": "陈砚舟",
+    "facts": [
+      {
+        "fact_id": "g1",
+        "label": "公开职务",
+        "text": "北屿能源技术负责人"
+      },
+      {
+        "fact_id": "g2",
+        "label": "公开经历",
+        "text": "储能系统集成从业十年"
+      },
+      {
+        "fact_id": "g3",
+        "label": "公开关注",
+        "text": "关注工商业储能安全设计"
+      }
+    ]
+  },
+  "allowed_brands": [
+    "工位之间",
+    "北屿能源"
+  ],
+  "redact_terms": [
+    {
+      "term": "深圳北屿能源科技有限公司",
+      "mask": "[企业全称]"
+    }
+  ]
+}

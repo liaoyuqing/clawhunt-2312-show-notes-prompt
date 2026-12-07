@@ -1,0 +1,65 @@
+{
+  "prompt_version": "ip.show_notes.v1",
+  "episode_id": "FX-PRJ-05",
+  "title_candidates": [
+    "年度长谈｜顾行远：城配车队的调度难点",
+    "对话顾行远：城配车队的调度难点",
+    "年度复盘｜城配车队的调度难点"
+  ],
+  "intro": "欢迎收听年度长谈，这一期我们请到远帆物流的顾行远，一起复盘区域配送这一年发生的变化。我们把一年拆成四段来聊：调度、运力、司机留存，还有对下一年的判断。中间会穿插几个具体的场景。节目里出现的区域、线路和人员信息都做过处理，数字只用于说明量级，不代表任何真实业务。",
+  "guest_bio": "远帆物流运营合伙人，区域配送网络从业十五年，关注城配车队调度效率",
+  "highlights": [
+    "城配车队的调度难点",
+    "旺季与淡季的运力安排",
+    "司机留存与培训",
+    "下一年的三个判断"
+  ],
+  "timeline": [
+    {
+      "start": "00:00",
+      "end": "03:00",
+      "title": "开场与这一年"
+    },
+    {
+      "start": "03:00",
+      "end": "14:20",
+      "title": "城配车队的调度难点"
+    },
+    {
+      "start": "14:20",
+      "end": "25:30",
+      "title": "旺季与淡季的运力安排"
+    },
+    {
+      "start": "25:30",
+      "end": "35:50",
+      "title": "司机留存与培训"
+    },
+    {
+      "start": "35:50",
+      "end": "43:10",
+      "title": "下一年的三个判断"
+    },
+    {
+      "start": "43:10",
+      "end": "45:00",
+      "title": "尾声与致谢"
+    }
+  ],
+  "delivery": {
+    "review_level": "L1",
+    "staff_confirmed": false,
+    "guest_confirmed": false,
+    "publish_blocked": true
+  },
+  "meta": {
+    "generated_at": "2026-12-07T00:00:00Z",
+    "attempts": 1,
+    "provider": "local-rules-v1",
+    "sanitized": true,
+    "source": {
+      "transcript_chars": 539,
+      "chapter_count": 6
+    }
+  }
+}

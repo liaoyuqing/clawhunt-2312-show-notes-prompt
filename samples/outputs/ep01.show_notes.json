@@ -1,0 +1,65 @@
+{
+  "prompt_version": "ip.show_notes.v1",
+  "episode_id": "FX-PRJ-01",
+  "title_candidates": [
+    "链上会客厅｜林见川：产线改造的真实起点",
+    "对话林见川：产线改造的真实起点",
+    "产业访谈｜产线改造的真实起点"
+  ],
+  "intro": "欢迎回到链上会客厅。这一期我们请到晨岭智造的林见川，聊一聊中小制造企业的产线改造。节目开始前，先交代一下本期的时间安排，方便大家按需收听。我们从一间真实的车间说起。那里有三条产线正在做换线测试，工位旁边的看板还留着上一班的记录。对很多工厂来说，改造不是换一台设备，而是重新安排人和工序的位置。",
+  "guest_bio": "晨岭智造联合创始人，工业机器人集成从业十二年，关注中小制造企业产线改造",
+  "highlights": [
+    "产线改造的真实起点",
+    "集成商与工厂的协作方式",
+    "小批量订单的改造节奏",
+    "写给准备改造的工厂"
+  ],
+  "timeline": [
+    {
+      "start": "00:00",
+      "end": "03:20",
+      "title": "开场与嘉宾介绍"
+    },
+    {
+      "start": "03:20",
+      "end": "12:45",
+      "title": "产线改造的真实起点"
+    },
+    {
+      "start": "12:45",
+      "end": "23:10",
+      "title": "集成商与工厂的协作方式"
+    },
+    {
+      "start": "23:10",
+      "end": "34:05",
+      "title": "小批量订单的改造节奏"
+    },
+    {
+      "start": "34:05",
+      "end": "41:30",
+      "title": "写给准备改造的工厂"
+    },
+    {
+      "start": "41:30",
+      "end": "43:00",
+      "title": "尾声与下期预告"
+    }
+  ],
+  "delivery": {
+    "review_level": "L1",
+    "staff_confirmed": false,
+    "guest_confirmed": false,
+    "publish_blocked": true
+  },
+  "meta": {
+    "generated_at": "2026-12-07T00:00:00Z",
+    "attempts": 1,
+    "provider": "local-rules-v1",
+    "sanitized": true,
+    "source": {
+      "transcript_chars": 766,
+      "chapter_count": 6
+    }
+  }
+}

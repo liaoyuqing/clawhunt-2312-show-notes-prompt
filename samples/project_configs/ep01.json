@@ -1,0 +1,36 @@
+{
+  "project_id": "FX-PRJ-01",
+  "show_name": "链上会客厅",
+  "show_type": "industry_interview",
+  "show_type_label": "产业访谈",
+  "guest": {
+    "display_name": "林见川",
+    "facts": [
+      {
+        "fact_id": "g1",
+        "label": "公开职务",
+        "text": "晨岭智造联合创始人"
+      },
+      {
+        "fact_id": "g2",
+        "label": "公开经历",
+        "text": "工业机器人集成从业十二年"
+      },
+      {
+        "fact_id": "g3",
+        "label": "公开关注",
+        "text": "关注中小制造企业产线改造"
+      }
+    ]
+  },
+  "allowed_brands": [
+    "链上会客厅",
+    "晨岭智造"
+  ],
+  "redact_terms": [
+    {
+      "term": "杭州晨岭智造科技有限公司",
+      "mask": "[企业全称]"
+    }
+  ]
+}
