@@ -23,7 +23,6 @@ from .schema import (
     INTRO_MIN,
     PROMPT_VERSION,
     TITLE_MAX,
-    TITLE_MAX_COUNT,
     TITLE_MIN_COUNT,
     validate_document,
 )
@@ -172,8 +171,14 @@ def iter_model_texts(document: dict) -> list[tuple[str, str]]:
 def check_limits(document: dict) -> list[Violation]:
     violations: list[Violation] = []
     titles = document.get("title_candidates") or []
-    if not (TITLE_MIN_COUNT <= len(titles) <= TITLE_MAX_COUNT):
-        violations.append(Violation("title_count", "title_candidates", f"need {TITLE_MIN_COUNT}-{TITLE_MAX_COUNT} titles, got {len(titles)}"))
+    if len(titles) != TITLE_MIN_COUNT:
+        violations.append(
+            Violation(
+                "title_count",
+                "title_candidates",
+                f"title_candidates must contain exactly {TITLE_MIN_COUNT} titles（必须恰好 3 条）, got {len(titles)}",
+            )
+        )
     for index, title in enumerate(titles):
         if len(str(title)) > TITLE_MAX:
             violations.append(Violation("title_too_long", f"title_candidates[{index}]", f"{len(str(title))} chars > {TITLE_MAX}"))

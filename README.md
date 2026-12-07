@@ -53,9 +53,9 @@ python -m show_notes.cli trace --out-md docs/checks/guest_bio_trace.md --out-csv
 python -m pytest -v
 ```
 
-实测（Python 3.11.9 / pytest 8.4.2）：**74 passed in 2.36s**，完整日志见 `docs/checks/pytest.log`，样例校验输出见 `docs/checks/validate_samples.log`。测试覆盖：
+实测（Python 3.11.9 / pytest 8.4.2）：**76 passed in 0.77s**，完整日志见 `docs/checks/pytest.log`，样例校验输出见 `docs/checks/validate_samples.log`。测试覆盖：
 
-- Schema 与字段长度（五期全部通过；越界标题/简介/简介过短/要点数量/空章节标题均被拒绝）；
+- Schema 与字段长度（五期全部通过；标题恰好 3 条，4 条标题被 `title_count` 拒绝；越界标题/简介/简介过短/要点数量/空章节标题均被拒绝）；
 - 确定性：同一输入同一 `--now` 两次生成逐字节一致，且与已提交样例一致；
 - guest_bio：必须包含嘉宾显示名和每条配置事实的全部关键片段；连接词与语序调整可通过，缺事实、缺姓名、编造头衔/公司、超长均被拒；核对表 20 行无 `UNMATCHED`；
 - 禁用词与重试：「保证」「最好」「第一」各触发一次拦截后重试成功；两次失败抛 `ShowNotesRejected` 且不写队列；修复指令包含被拦词；7 个绝对化/夸大/背书词参数化拦截；「第一部分」不误报；

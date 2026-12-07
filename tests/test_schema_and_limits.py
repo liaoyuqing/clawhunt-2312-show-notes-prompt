@@ -34,7 +34,7 @@ def test_sample_matches_schema(make_episode, key):
 @pytest.mark.parametrize("key", EPISODES)
 def test_sample_field_limits(make_episode, key):
     document = make_episode(key)["document"]
-    assert 3 <= len(document["title_candidates"]) <= 5
+    assert len(document["title_candidates"]) == 3
     assert all(len(title) <= TITLE_MAX for title in document["title_candidates"])
     assert INTRO_MIN <= len(document["intro"]) <= INTRO_MAX
     assert len(document["guest_bio"]) <= GUEST_BIO_MAX
@@ -72,3 +72,22 @@ def test_regeneration_is_deterministic(ep01):
     second = generate(request, MockShowNotesProvider(), now=FIXED_NOW).document
     assert json.dumps(first, sort_keys=True, ensure_ascii=False) == json.dumps(second, sort_keys=True, ensure_ascii=False)
     assert first == ep01["document"]
+
+
+def test_three_title_candidates_pass(ep01, postchecker):
+    document = json.loads(json.dumps(ep01["document"], ensure_ascii=False))
+    assert len(document["title_candidates"]) == 3
+    result = postchecker(ep01, document)
+    assert not [item for item in result.violations if item.code == "title_count"]
+
+
+def test_four_title_candidates_are_rejected(ep01, postchecker):
+    document = json.loads(json.dumps(ep01["document"], ensure_ascii=False))
+    document["title_candidates"].append("第四个标题")
+    assert len(document["title_candidates"]) == 4
+    assert validate_document(document) != []
+    result = postchecker(ep01, document)
+    assert result.ok is False
+    violations = [item for item in result.violations if item.code == "title_count"]
+    assert violations
+    assert "必须恰好 3 条" in violations[0].message()
