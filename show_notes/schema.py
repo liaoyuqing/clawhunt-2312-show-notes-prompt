@@ -46,7 +46,12 @@ SCHEMA: dict[str, Any] = {
             'items': {'type': 'string', 'minLength': 1, 'maxLength': TITLE_MAX},
         },
         'intro': {'type': 'string', 'minLength': INTRO_MIN, 'maxLength': INTRO_MAX},
-        'guest_bio': {'type': 'string', 'minLength': 1, 'maxLength': GUEST_BIO_MAX},
+        'guest_bio': {
+            'type': 'string',
+            'minLength': 1,
+            'maxLength': GUEST_BIO_MAX,
+            'description': 'Must contain the guest display name and every configured fact anchor; no entities or titles outside the project facts.',
+        },
         'highlights': {
             'type': 'array',
             'minItems': HIGHLIGHT_MIN_COUNT,

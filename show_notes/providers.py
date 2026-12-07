@@ -136,13 +136,13 @@ def _title_candidates(request: "GenerationRequest") -> list[str]:
 
 
 def _guest_bio(request: "GenerationRequest") -> str:
-    pieces: list[str] = []
+    pieces: list[str] = [request.config.guest_display_name]
     for fact in request.config.guest_facts:
         candidate = "，".join(pieces + [fact.text])
         if len(candidate) <= 80:
             pieces.append(fact.text)
-    if not pieces:
-        raise MockBuildError("no guest fact fits into the guest_bio limit")
+    if len(pieces) == 1 and request.config.guest_facts:
+        raise MockBuildError("guest name plus no fact fits into the guest_bio limit")
     return "，".join(pieces)
 
 

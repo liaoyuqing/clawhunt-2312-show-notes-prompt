@@ -147,12 +147,25 @@ def cmd_trace(args: argparse.Namespace) -> int:
         document = json.loads(path.read_text(encoding="utf-8"))
         known = config.fact_map()
         for clause in document["guest_bio"].split("，"):
-            fact = known.get(clause.strip())
+            clause = clause.strip()
+            if clause == config.guest_display_name:
+                rows.append(
+                    {
+                        "episode": key,
+                        "guest_bio": document["guest_bio"],
+                        "clause": clause,
+                        "fact_id": "name",
+                        "label": "嘉宾显示名",
+                        "config_text": config.guest_display_name,
+                    }
+                )
+                continue
+            fact = known.get(clause)
             rows.append(
                 {
                     "episode": key,
                     "guest_bio": document["guest_bio"],
-                    "clause": clause.strip(),
+                    "clause": clause,
                     "fact_id": fact.fact_id if fact else "UNMATCHED",
                     "label": fact.label if fact else "UNMATCHED",
                     "config_text": fact.text if fact else "UNMATCHED",

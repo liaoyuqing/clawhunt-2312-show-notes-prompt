@@ -5,15 +5,25 @@ configfile: pytest.ini
 testpaths: tests
 plugins: hypothesis-6.170.27, asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, timeout-2.3.1, xdist-3.6.1, Faker-40.69.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collected 61 items
+collected 74 items
 
-tests\test_banned_words_retry.py .............                           [ 21%]
-tests\test_brands_numbers_money.py ........                              [ 34%]
-tests\test_desensitize.py ...                                            [ 39%]
-tests\test_guest_bio_traceability.py ........                            [ 52%]
-tests\test_prompt_and_cli.py .....                                       [ 60%]
-tests\test_queue.py ....                                                 [ 67%]
-tests\test_schema_and_limits.py ................                         [ 93%]
-tests\test_timeline.py ....                                              [100%]
+tests\test_banned_words_retry.py .............                           [ 17%]
+tests\test_brands_numbers_money.py ........                              [ 28%]
+tests\test_desensitize.py ...                                            [ 32%]
+tests\test_guest_bio_traceability.py ............                        [ 48%]
+tests\test_prompt_and_cli.py .....                                       [ 55%]
+tests\test_queue.py .....                                                [ 62%]
+tests\test_schema_and_limits.py ................                         [ 83%]
+tests\test_timeline.py ....                                              [ 89%]
+tests\test_variance_provider.py ........                                 [100%]
 
-============================= 61 passed in 0.67s ==============================
+============================= slowest 8 durations =============================
+1.06s call     tests/test_queue.py::test_concurrent_appends_are_atomic
+0.20s setup    tests/test_banned_words_retry.py::test_banned_term_blocks_first_attempt_then_retry_succeeds[\u4fdd\u8bc1]
+0.01s call     tests/test_prompt_and_cli.py::test_cli_validate_samples_passes_all
+0.01s call     tests/test_brands_numbers_money.py::test_clean_sample_has_no_violations
+0.01s call     tests/test_schema_and_limits.py::test_regeneration_is_deterministic
+0.01s setup    tests/test_banned_words_retry.py::test_two_failed_attempts_reject_the_draft
+0.01s call     tests/test_variance_provider.py::test_repeated_deviation_is_rejected_and_not_enqueued
+0.01s call     tests/test_variance_provider.py::test_single_deviation_is_blocked_then_repaired[fabricated_bio-guest_bio_untraceable]
+============================= 74 passed in 2.36s ==============================

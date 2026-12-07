@@ -4,9 +4,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import threading
+import time
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
+from typing import Iterator
+
+_PROCESS_LOCK = threading.Lock()
 
 
 class PublishBlocked(PermissionError):
@@ -15,6 +22,50 @@ class PublishBlocked(PermissionError):
 
 def _utc_iso(now: datetime) -> str:
     return now.isoformat().replace("+00:00", "Z")
+
+
+@contextmanager
+def queue_lock(path: str | Path, timeout: float = 30.0) -> Iterator[None]:
+    """Cross-process exclusive lock for one queue file.
+
+    Threads in this process are serialized by a module lock, and other processes
+    by an OS file lock: msvcrt.locking on a sibling .lock file (Windows) or
+    fcntl.flock (POSIX). The lock is held for the whole read-dedupe-append
+    sequence, so partial JSONL lines cannot interleave.
+    """
+    lock_path = Path(str(path) + ".lock")
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with _PROCESS_LOCK:
+        handle = lock_path.open("a+b")
+        try:
+            if os.name == "nt":
+                import msvcrt
+
+                deadline = time.monotonic() + timeout
+                while True:
+                    try:
+                        handle.seek(0)
+                        msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                        break
+                    except OSError:
+                        if time.monotonic() >= deadline:
+                            raise TimeoutError(f"could not lock review queue within {timeout}s: {lock_path}")
+                        time.sleep(0.005)
+                try:
+                    yield
+                finally:
+                    handle.seek(0)
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+                try:
+                    yield
+                finally:
+                    fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        finally:
+            handle.close()
 
 
 @dataclass
@@ -58,10 +109,11 @@ class ReviewQueue:
             "created_at": _utc_iso(now),
             "output_sha256": digest,
         }
-        if draft_id not in self._existing_ids():
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            with self.path.open("a", encoding="utf-8") as handle:
-                handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with queue_lock(self.path):
+            if draft_id not in self._existing_ids():
+                with self.path.open("a", encoding="utf-8") as handle:
+                    handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
         return entry
 
 

@@ -41,7 +41,8 @@
     "guest_bio": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 80
+      "maxLength": 80,
+      "description": "Must contain the guest display name and every configured fact anchor; no entities or titles outside the project facts."
     },
     "highlights": {
       "type": "array",

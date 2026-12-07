@@ -1,1 +1,1 @@
-﻿pytest_seconds=2.80
+﻿pytest_seconds=5.50

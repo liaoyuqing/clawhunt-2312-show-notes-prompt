@@ -51,6 +51,40 @@ MONEY_AMOUNT_RE = re.compile(
 ARABIC_NUMBER_RE = re.compile(r"\d+(?:\.\d+)?")
 CN_NUMBER_RE = re.compile(r"[零一二三四五六七八九十百千万亿两]+(?:个|年|月|日|家|位|台|条|项|次|人|岁|倍|成)")
 
+# Connectors are the only extra wording allowed inside guest_bio. Everything else
+# must be consumable by a configured fact, one of its anchors, or the guest name.
+CONNECTORS = (
+    "以及",
+    "同时",
+    "并且",
+    "现任",
+    "曾任",
+    "目前",
+    "长期",
+    "主要",
+    "专注",
+    "深耕",
+    "从事",
+    "担任",
+    "负责",
+    "拥有",
+    "超过",
+    "余年",
+    "领域",
+    "方向",
+    "经验",
+    "在",
+    "于",
+    "有",
+    "的",
+    "了",
+    "近",
+    "并",
+    "与",
+    "和",
+    "及",
+)
+
 
 @dataclass(frozen=True)
 class Violation:
@@ -213,23 +247,55 @@ def check_money(document: dict) -> list[Violation]:
 
 
 def check_guest_bio(document: dict, config: ProjectConfig) -> list[Violation]:
-    """Each comma-separated guest_bio clause must be a verbatim configured fact."""
+    """guest_bio must cover the name and every configured fact without inventing entities.
+
+    Coverage is anchor based and order free, so connectors and reordering are allowed.
+    The anti-fabrication rule consumes the bio with the configured name, fact texts,
+    anchors and a closed connector list; any leftover text is treated as an invented
+    entity, title or experience.
+    """
     violations: list[Violation] = []
     bio = str(document.get("guest_bio", "")).strip()
     clauses = [clause.strip() for clause in re.split(r"[，,；;]", bio) if clause.strip()]
     if not clauses:
         violations.append(Violation("guest_bio_empty", "guest_bio", "guest_bio has no usable clause"))
         return violations
-    known = config.fact_map()
-    for clause in clauses:
-        if clause not in known:
+    if config.guest_display_name not in bio:
+        violations.append(
+            Violation("guest_bio_missing_name", "guest_bio", f"guest display name missing: {config.guest_display_name}")
+        )
+    for fact in config.guest_facts:
+        missing = [anchor for anchor in fact.anchors if anchor not in bio]
+        if missing:
+            violations.append(
+                Violation(
+                    "guest_bio_missing_fact",
+                    "guest_bio",
+                    f"fact {fact.fact_id} missing anchors: {', '.join(missing)}",
+                )
+            )
+    residue = re.sub(r"[，,；;、。！？!?\s]", "", bio)
+    chunks = {config.guest_display_name}
+    for fact in config.guest_facts:
+        chunks.add(fact.text)
+        chunks.update(fact.anchors)
+    chunks.update(CONNECTORS)
+    ordered = sorted(chunks, key=len, reverse=True)
+    index = 0
+    while index < len(residue):
+        for chunk in ordered:
+            if residue.startswith(chunk, index):
+                index += len(chunk)
+                break
+        else:
             violations.append(
                 Violation(
                     "guest_bio_untraceable",
                     "guest_bio",
-                    f"clause not found in project guest facts: {clause}",
+                    f"unrecognized text outside configured facts: {residue[index:index + 10]}",
                 )
             )
+            break
     return violations
 
 

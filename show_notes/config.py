@@ -16,6 +16,7 @@ class GuestFact:
     fact_id: str
     label: str
     text: str
+    anchors: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,9 @@ class ProjectConfig:
 
     def fact_map(self) -> dict[str, GuestFact]:
         return {fact.text: fact for fact in self.guest_facts}
+
+    def fact_by_id(self) -> dict[str, GuestFact]:
+        return {fact.fact_id: fact for fact in self.guest_facts}
 
     def guest_source_text(self) -> str:
         return "\n".join(fact.text for fact in self.guest_facts)
@@ -77,8 +81,19 @@ def config_from_dict(data: dict) -> ProjectConfig:
             raise ConfigError(f"empty fact text: {fact_id}")
         if any(sep in text for sep in ("，", ",", "；", ";")):
             raise ConfigError(f"fact text must be a single clause without separators: {fact_id}")
+        raw_anchors = item.get("anchors", [])
+        if raw_anchors is None:
+            raw_anchors = []
+        if not isinstance(raw_anchors, list):
+            raise ConfigError(f"anchors must be a list: {fact_id}")
+        anchors = tuple(str(anchor).strip() for anchor in raw_anchors)
+        if not anchors:
+            anchors = (text,)
+        for anchor in anchors:
+            if len(anchor) < 2 or anchor not in text:
+                raise ConfigError(f"anchor must be a >=2 char substring of the fact text: {fact_id} / {anchor}")
         seen_ids.add(fact_id)
-        facts.append(GuestFact(fact_id=fact_id, label=label, text=text))
+        facts.append(GuestFact(fact_id=fact_id, label=label, text=text, anchors=anchors))
     brands = _require(data, "allowed_brands")
     if not isinstance(brands, list) or not brands:
         raise ConfigError("allowed_brands must be a non-empty list")

@@ -4,7 +4,7 @@
   "category": "ml",
   "module": "个人 IP 内容助手",
   "created_for": "S5-IP-015 节目介绍生成提示词",
-  "schema": "show_notes/schemas/show_notes.schema.json",
+  "schema": "schemas/show_notes.schema.json",
   "model_authored_fields": [
     "title_candidates",
     "intro",
@@ -18,7 +18,7 @@
   "changelog": [
     {
       "version": "ip.show_notes.v1",
-      "note": "initial version"
+      "note": "initial version; guest_bio uses configured display name + fact anchors with connector tolerance"
     }
   ]
 }
