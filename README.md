@@ -52,7 +52,7 @@ python -m show_notes.cli trace --out-md docs/checks/guest_bio_trace.md --out-csv
 python -m pytest -v
 ```
 
-实测（Python 3.11.9 / pytest 8.4.2）：**61 passed in 0.82s**，完整日志见 `docs/checks/pytest.log`，样例校验输出见 `docs/checks/validate_samples.log`。测试覆盖：
+实测（Python 3.11.9 / pytest 8.4.2）：**61 passed in 0.67s**，完整日志见 `docs/checks/pytest.log`，样例校验输出见 `docs/checks/validate_samples.log`。测试覆盖：
 
 - Schema 与字段长度（五期全部通过；越界标题/简介/简介过短/要点数量/空章节标题均被拒绝）；
 - 确定性：同一输入同一 `--now` 两次生成逐字节一致，且与已提交样例一致；
